@@ -1,14 +1,26 @@
 # 字谜解算器 (AnagramSolver)
 
-![Kotlin](https://img.shields.io/badge/Kotlin-1.9.10-7F52FF?logo=kotlin) ![Compose](https://img.shields.io/badge/Compose_Desktop-1.6.0-4285F4?logo=jetpackcompose) ![Gradle](https://img.shields.io/badge/Gradle-8.5-02303A?logo=gradle) ![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Kotlin](https://img.shields.io/badge/Kotlin-1.9.10-7F52FF?logo=kotlin) ![Compose](https://img.shields.io/badge/Compose_Desktop-1.6.0-4285F4?logo=jetpackcompose) ![Gradle](https://img.shields.io/badge/Gradle-8.5-02303A?logo=gradle) ![License](https://img.shields.io/badge/License-MIT-green.svg) ![Minecraft](https://img.shields.io/badge/Minecraft-CTE_Pack-62B47A?logo=minecraft)
 
-**字谜解算器** 是一款基于 Kotlin 和 Compose Desktop 开发的桌面应用程序，专门用于解决字谜游戏。输入乱序的字母，应用程序会智能地找出所有可能的英文单词组合，并提供详细的中文释义。
+## 🎮 项目背景
+
+**字谜解算器** 是专门为 **Minecraft CTE 整合包** 中的字谜游戏而开发的辅助工具。在 CTE 整合包的游戏过程中，玩家经常需要解决各种字谜谜题来获取资源。
+
+本工具基于 Kotlin 和 Compose Desktop 开发，旨在帮助 Minecraft CTE 玩家快速解决游戏中遇到的英文字谜难题，提升游戏体验。
+
+> **注意**: 此工具专门针对 Minecraft CTE 整合包的字谜系统设计，不具有广泛的通用性。如果您不是 CTE 整合包的玩家，可能无法充分利用此工具的功能。
+
+## 🎯 适用场景
+
+- 🎮 **Minecraft CTE 整合包玩家**: 解决游戏中的字谜谜题
+- 🧩 **字谜爱好者**: 快速找出字母组合的所有可能单词
+- 📚 **英语学习者**: 通过字谜游戏学习英文单词和释义
 
 ## 🚀 核心特性
 
 - **智能字谜解算**：输入任意乱序字母，快速找出所有可能的英文单词
 - **双语释义系统**：集成本地词典和在线翻译API，提供准确的中文释义
-- **本地优先策略**：优先使用本地词典（247,491个单词），网络不可用时仍可正常工作
+- **本地优先策略**：优先使用本地词典，网络不可用时仍可正常工作
 - **现代化UI界面**：基于 Material Design 设计，支持深色主题
 - **快捷操作**：支持回车键快速搜索，提升用户体验
 - **实时加载指示**：搜索和翻译过程中提供清晰的加载状态反馈
@@ -16,9 +28,9 @@
 
 ## 📸 功能展示
 
-| 搜索界面                                    | 词典结果                                   |
-| ------------------------------------------- | ------------------------------------------ |
-| ![搜索界面](docs/images/search_interface.png) | ![结果展示](docs/images/results_display.png) |
+| 搜索界面                               | 词典结果                              |
+| -------------------------------------- | ------------------------------------- |
+| ![搜索界面](images/search_interface.png) | ![结果展示](images/results_display.png) |
 
 ## 🛠 技术架构
 
@@ -72,49 +84,66 @@ cd AnagramSolver
 # 运行开发版本
 ./gradlew run
 
-# 构建可执行文件
-./gradlew packageDistributionForCurrentOS
-
 # Windows 用户使用
 gradlew.bat run
-gradlew.bat packageDistributionForCurrentOS
 ```
 
 ### 构建打包
 
+本项目使用 `createDistributable` 任务进行构建，生成可分发的应用程序包：
+
 ```bash
-# 构建 Windows 安装包 (.msi)
-./gradlew packageMsi
+# 构建可分发应用程序包
+./gradlew createDistributable
 
-# 构建 Windows 可执行文件 (.exe)
-./gradlew packageExe
-
-# 构建 macOS 应用 (.dmg)
-./gradlew packageDmg
-
-# 构建 Linux 包 (.deb)
-./gradlew packageDeb
-
-# 构建所有平台
-./gradlew packageDistributionForCurrentOS
+# Windows 用户使用
+gradlew.bat createDistributable
 ```
 
+构建完成后，可执行文件将位于：
+
+- **Windows**: `build/compose/binaries/main/app/AnagramSolver/`
+- **macOS**: `build/compose/binaries/main/app/AnagramSolver.app/`
+- **Linux**: `build/compose/binaries/main/app/AnagramSolver/`
+
+### 🎮 为 Minecraft CTE 玩家的特别说明
+
+1. **快速构建**: 使用 `./gradlew createDistributable` 一键生成游戏辅助工具
+2. **便携使用**: 构建后的应用程序可以直接复制到任何位置使用
+3. **游戏兼容**: 应用程序设计为轻量级，不会影响 Minecraft 游戏性能
+
 ## 🎯 使用指南
+
+### 🎮 Minecraft CTE 整合包使用场景
+
+在 Minecraft CTE 整合包中，您可能会遇到以下字谜情况：
+
+1. **任务字谜**: 某些任务需要解决字谜来获取奖励
+2. **机械谜题**: Create 模组中的复杂机械可能包含字谜元素
+3. **探索解谜**: 地牢或建筑中的字谜门锁
+4. **资源获取**: 通过解决字谜获取稀有材料或配方
 
 ### 基本操作
 
 1. **启动应用程序**：运行构建好的可执行文件或使用 `./gradlew run`
-2. **输入字母**：在输入框中输入乱序的英文字母（如：`cat`, `hello`, `world`）
+2. **输入游戏中的字母**：将 Minecraft 中遇到的乱序字母输入到输入框（如：`cat`, `hello`, `world`）
 3. **开始搜索**：点击搜索按钮或按回车键
 4. **查看结果**：应用程序会显示所有可能的单词及其中文释义
+5. **回到游戏**：将找到的正确单词输入到 Minecraft 中完成谜题
 
 ### 高级功能
 
-- **快捷键**：在输入框中按 `Enter` 键快速搜索
+- **快捷键**：在输入框中按 `Enter` 键快速搜索，适合游戏中快速切换
 - **数据来源识别**：
-  - 📚 **本地**：来自内置词典的释义
+  - 📚 **本地**：来自内置词典的释义（离线可用，适合游戏时使用）
   - 🌐 **在线**：来自网络翻译API的释义
 - **实时反馈**：搜索和翻译过程中显示加载状态
+
+### 🎮 游戏使用技巧
+
+- **Alt+Tab 快速切换**: 在 Minecraft 和字谜解算器之间快速切换
+- **保持窗口置顶**: 建议将应用窗口设置为置顶，方便游戏时查看
+- **批量解谜**: 如果遇到多个字谜，可以依次输入解决
 
 ## 🔧 核心算法
 
@@ -168,13 +197,12 @@ gradlew.bat packageDistributionForCurrentOS
 
 ## 🙏 致谢
 
+- **Minecraft CTE 整合包** 社区提供的游戏灵感和字谜挑战
 - **Kotlin** 和 **Compose Desktop** 团队提供的优秀框架
 - **MyMemory** 提供的免费翻译API服务
 - 所有为本项目贡献代码和建议的开发者
+- CTE 整合包玩家社区的反馈和建议
 
 ---
 
-**字谜解算器** 🧩 让解谜变得更简单 ✨
-
-[![GitHub stars](https://img.shields.io/github/stars/your-username/AnagramSolver?style=social)](https://github.com/your-username/AnagramSolver/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/your-username/AnagramSolver?style=social)](https://github.com/your-username/AnagramSolver/network/members)
+**字谜解算器** 🧩 让 Minecraft CTE 解谜变得更简单 ✨
